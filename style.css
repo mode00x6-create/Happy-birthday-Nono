@@ -1,0 +1,146 @@
+body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #fff; overflow-x: hidden; background: #060913; min-height: 100vh; }
+.container { text-align: center; z-index: 10; padding: 20px; max-width: 600px; margin: 0 auto; transition: opacity 1s; padding-bottom: 80px; } /* إضافة padding لراحة التصفح في النهاية */
+.hidden { display: none; opacity: 0; }
+
+/* 🌧️ حاوية المطر */
+.magic-rain-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: -1; overflow: hidden; }
+.rain-element { position: absolute; pointer-events: none; user-select: none; opacity: 0; animation: magicFall linear forwards; }
+.rain-photo { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25); }
+.rain-emoji { font-size: 1.5rem; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+
+@keyframes magicFall {
+    0% { transform: translateY(-80px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+/* 🐱🌹 زاوية القطة الكيوت */
+.side-pet-container { position: fixed; bottom: 15px; left: 15px; z-index: 120; text-align: center; display: flex; flex-direction: column; align-items: center; pointer-events: none; animation: floatPet 3s ease-in-out infinite alternate; }
+.pet-bubble { background: #fff; color: #111; padding: 6px 12px; border-radius: 14px; font-size: 0.75rem; font-weight: bold; margin-bottom: 5px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); border: 1.5px solid #f43f5e; position: relative; }
+.pet-bubble::after { content: ''; position: absolute; bottom: -6px; left: 20px; border-width: 6px 6px 0; border-style: solid; border-color: #fff transparent; }
+.pet-visuals { display: flex; align-items: center; gap: 2px; }
+.pet-cat { font-size: 3.2rem; }
+.pet-flower { font-size: 1.5rem; transform: rotate(-15deg); margin-right: -8px; z-index: 2; }
+@keyframes floatPet { 0% { transform: translateY(0); } 100% { transform: translateY(-6px); } }
+
+/* شاشة الترحيب */
+.welcome-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #060913; display: flex; justify-content: center; align-items: center; z-index: 500; transition: 0.8s; }
+.welcome-box { text-align: center; padding: 30px; width: 80%; max-width: 340px; background: rgba(255, 255, 255, 0.03); border-radius: 24px; backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+.open-btn { background: linear-gradient(45deg, #ec4899, #f43f5e); border: none; padding: 14px 35px; color: white; font-size: 1.1rem; border-radius: 50px; cursor: pointer; margin-top: 15px; }
+
+.countdown-timer { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 35px; }
+.time-box { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); padding: 12px; border-radius: 16px; min-width: 65px; display: flex; flex-direction: column; align-items: center; }
+.time-box p { margin: 0 0 5px 0; font-size: 0.75rem; color: #94a3b8; }
+.time-box span { font-size: 1.5rem; font-weight: bold; color: #f43f5e; }
+
+.cake-section { margin: 30px 0; position: relative; }
+.cake-container { width: 200px; height: 180px; margin: 0 auto 20px auto; position: relative; }
+.cake-plate { width: 190px; height: 10px; background: #e2e8f0; border-radius: 50%; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.cake-layer { position: absolute; border-radius: 15px 15px 10px 10px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; box-shadow: inset 0 5px 5px rgba(255,255,255,0.2), 0 8px 10px rgba(0,0,0,0.4); }
+.layer-bottom { width: 160px; height: 45px; background: linear-gradient(#4a1d37, #2d0f21); bottom: 10px; animation: buildCake 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; animation-delay: 0.3s; }
+.layer-middle { width: 120px; height: 40px; background: linear-gradient(#882d55, #5c1a38); bottom: 50px; animation: buildCake 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; animation-delay: 0.9s; }
+.layer-top { width: 80px; height: 35px; background: linear-gradient(#d946ef, #a21caf); bottom: 85px; animation: buildCake 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; animation-delay: 1.5s; }
+.cake-candle { position: absolute; width: 8px; height: 30px; background: linear-gradient(#fff, #cbd5e1); bottom: 115px; left: 50%; transform: translateX(-50%) scale(0); border-radius: 4px; opacity: 0; animation: buildCake 0.5s ease forwards; animation-delay: 2.1s; }
+.candle-flame { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 10px; height: 14px; background: radial-gradient(#ffea00, #ff5500); border-radius: 50% 50% 20% 20%; box-shadow: 0 0 15px #ff7b00; animation: flicker 0.1s infinite alternate; }
+@keyframes buildCake { 0% { transform: translate(-50%, -150px) scale(0.5); opacity: 0; } 100% { transform: translate(-50%, 0) scale(1); opacity: 1; } }
+.blow-btn { background: linear-gradient(45deg, #f43f5e, #ec4899); border: none; padding: 12px 25px; color: white; border-radius: 50px; cursor: pointer; font-weight: bold; }
+
+/* البرطمان الأظرف */
+.big-jar { position: relative; width: 220px; height: 280px; background: rgba(255, 255, 255, 0.03); border: 3px solid rgba(244, 63, 94, 0.5); border-radius: 30px 30px 60px 60px; margin: 0 auto; backdrop-filter: blur(8px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); padding: 20px; box-sizing: border-box; }
+.big-jar-lid { width: 140px; height: 20px; background: #db2777; border-radius: 10px; margin: -32px auto 20px auto; border: 2px solid rgba(255,255,255,0.2); }
+.big-jar-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; justify-items: center; align-items: center; height: 80%; }
+.envelope { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; width: 50px; height: 45px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; position: relative; transition: 0.2s; animation: floatEnv 3s infinite alternate; }
+.envelope:hover { transform: scale(1.15) rotate(5deg); background: rgba(244, 63, 94, 0.2); border-color: #f43f5e; }
+.envelope i { font-size: 1.3rem; color: #cbd5e1; }
+.env-heart { position: absolute; top: -5px; right: -2px; font-size: 0.75rem; }
+.envelope p { margin: 2px 0 0 0; font-size: 0.65rem; font-weight: bold; color: #fcd34d; }
+@keyframes floatEnv { 0% { transform: translateY(0); } 100% { transform: translateY(-6px); } }
+
+/* 📻 الراديو الكلاسيكي */
+.vintage-radio { background: linear-gradient(135deg, #2e1a12, #1a0f0a); border: 4px solid #4a2c11; border-radius: 24px; padding: 20px; max-width: 340px; margin: 20px auto; box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(0,0,0,0.8); position: relative; }
+.radio-speaker { width: 100%; height: 60px; background: repeating-linear-gradient(90deg, #111, #111 4px, #222 4px, #222 8px); border-radius: 12px; margin-bottom: 20px; border: 1px solid #333; }
+.radio-dial-area { background: #fcd34d; padding: 10px; border-radius: 12px; border: 3px solid #1a0f0a; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+.dial-labels { display: flex; justify-content: space-between; color: #1a0f0a; font-size: 0.75rem; font-weight: bold; margin-bottom: 5px; font-family: monospace; }
+#radioTuner { -webkit-appearance: none; width: 100%; background: #1a0f0a; height: 6px; border-radius: 5px; outline: none; }
+#radioTuner::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 24px; background: #dc2626; border-radius: 3px; cursor: pointer; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
+.radio-display { margin-top: 15px; background: #000; border-radius: 8px; padding: 8px; border: 1px solid #4a2c11; }
+#currentStationTxt { font-family: monospace; color: #00ffcc; font-size: 0.9rem; text-shadow: 0 0 5px #00ffcc; }
+.wave-container { margin-top: 10px; }
+.waves { display: flex; justify-content: center; gap: 4px; height: 25px; }
+.wave-bar { width: 3px; height: 100%; background: #00ffcc; animation: bounce 0.5s infinite alternate; }
+@keyframes bounce { 0% { height: 20%; } 100% { height: 100%; } }
+
+/* ⏳ كبسولة الزمن */
+.time-capsule-section { margin-top: 40px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 25px; backdrop-filter: blur(10px); }
+.time-capsule-section h3 { color: #fcd34d; margin-top: 0; font-size: 1.1rem; }
+.time-capsule-section p { font-size: 0.85rem; color: #94a3b8; line-height: 1.6; }
+.capsule-form textarea { width: 90%; height: 80px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white; padding: 12px; outline: none; font-size: 0.9rem; resize: none; text-align: right; font-family: inherit; }
+.capsule-btn { background: linear-gradient(45deg, #a855f7, #6366f1); border: none; padding: 12px 25px; color: white; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 15px; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); }
+.capsule-locked-box { text-align: center; padding: 15px; }
+.lock-icon-anim { font-size: 3rem; animation: lockPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+@keyframes lockPop { 0% { transform: scale(0) rotate(-45deg); } 100% { transform: scale(1) rotate(0); } }
+
+/* الفوازير والمودال الصناديق المنبثقة */
+.lock-box { background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(252, 211, 77, 0.4); padding: 25px; border-radius: 20px; margin: 35px auto; max-width: 380px; backdrop-filter: blur(10px); }
+.lock-box h3 { color: #fcd34d; margin-top: 0; font-size: 1.15rem; }
+.date-inputs { display: flex; justify-content: center; gap: 8px; margin-bottom: 15px; }
+.date-inputs input, .lock-box input[type="text"] { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 12px; text-align: center; border-radius: 12px; font-size: 1rem; outline: none; }
+.date-inputs input { width: 65px; } .lock-box input[type="text"] { width: 85%; margin-bottom: 15px; }
+.quiz-btn { background: linear-gradient(45deg, #f59e0b, #ef4444); border: none; padding: 10px 25px; color: white; border-radius: 50px; cursor: pointer; font-weight: bold; }
+.error-msg { color: #f43f5e; font-size: 0.85rem; margin-top: 10px; font-weight: bold; }
+.hidden-section { display: none !important; }
+.hidden-anim { display: none !important; opacity: 0; }
+
+.sky-map { position: relative; width: 100%; height: 280px; background: rgba(0,0,0,0.4); border-radius: 24px; border: 1px solid rgba(255,255,255,0.08); margin-top: 20px; overflow: hidden; }
+.constellation-lines { position: absolute; width: 100%; height: 100%; top:0; left:0; }
+.interactive-star { position: absolute; font-size: 1.2rem; cursor: pointer; color: #fcd34d; z-index: 5; }
+.star-glow { position: absolute; width: 20px; height: 20px; background: rgba(252, 211, 77, 0.3); border-radius: 50%; filter: blur(4px); top:-2px; left:-2px; }
+.star-name { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-size: 0.65rem; color: #94a3b8; white-space: nowrap; }
+.star1 { top: 15%; left: 15%; } .star2 { top: 15%; left: 50%; } .star3 { top: 25%; left: 80%; } .star4 { top: 65%; left: 78%; } .star5 { top: 75%; left: 48%; } .star6 { top: 55%; left: 18%; }
+
+/* البوب أب والمودالز الأساسية */
+.popup-overlay, .star-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(6, 9, 19, 0.85); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 600; transition: opacity 0.3s; }
+.hidden-popup, .hidden-modal { opacity: 0; pointer-events: none; }
+.popup-content { background: #fffdfd; color: #1e293b; padding: 25px 20px; border-radius: 24px; width: 80%; max-width: 300px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+.modal-card { background: #0f1422; border: 1px solid rgba(252, 211, 77, 0.3); border-radius: 24px; width: 85%; max-width: 320px; overflow: hidden; text-align: center; position: relative; }
+.star-img-container { width: 100%; max-height: 260px; background: #000; display: flex; justify-content: center; align-items: center; }
+.star-img-container img { width: 100%; height: auto; max-height: 260px; object-fit: contain; }
+.star-text-container { padding: 20px; text-align: right; }
+.star-text-container h3 { color: #fcd34d; margin: 0 0 8px 0; font-size: 1.1rem; }
+.star-text-container p { color: #cbd5e1; font-size: 0.85rem; line-height: 1.6; margin: 0; }
+.close-btn, .close-modal-btn { float: right; font-size: 1.5rem; cursor: pointer; color: #f43f5e; padding: 5px; }
+
+.mute-btn { position: fixed; top: 15px; right: 15px; z-index: 550; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.1); color: white; width: 40px; height: 40px; border-radius: 50%; display: none; justify-content: center; align-items: center; }
+.stars-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; background: radial-gradient(circle at 50% 50%, #111827 0%, #030712 100%); }
+
+/* 🎮 لعبة الـ XO */
+.xo-section { margin: 40px auto; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 25px; max-width: 380px; backdrop-filter: blur(10px); text-align: center; }
+.xo-section h3 { color: #fcd34d; margin-top: 0; font-size: 1.2rem; }
+.xo-subtitle { font-size: 0.85rem; color: #94a3b8; margin-bottom: 20px; }
+.xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 210px; margin: 0 auto; }
+.xo-cell { width: 60px; height: 60px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: bold; cursor: pointer; transition: 0.2s; user-select: none; }
+.xo-cell:hover { background: rgba(255,255,255,0.08); }
+.xo-cell.x-glow { color: #f43f5e; text-shadow: 0 0 10px #f43f5e; }
+.xo-cell.o-glow { color: #38bdf8; text-shadow: 0 0 10px #38bdf8; }
+.xo-status { font-size: 0.9rem; margin-top: 15px; color: #e2e8f0; font-weight: bold; min-height: 24px; }
+.reset-xo-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; padding: 8px 18px; border-radius: 50px; cursor: pointer; font-size: 0.8rem; margin-top: 10px; transition: 0.2s; }
+
+/* 🚫 تعديل تصميم الزرار الممنوع والعقد ليكون واضح وبارز وبأعلى طبقة رؤية */
+.forbidden-section { text-align: center; }
+.forbidden-btn { background: linear-gradient(45deg, #1e293b, #ef4444); color: white; border: 2px dashed #ef4444; padding: 14px 35px; font-size: 1.05rem; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); transition: 0.3s; }
+.forbidden-btn:hover { transform: scale(1.05); background: #ef4444; box-shadow: 0 0 25px #ef4444; }
+
+/* طبقة العقد المنبثقة - جعلناها ثابتة بوضوح ومحاذاتها مثالية ومرفوعة بالـ z-index */
+.contract-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(6, 9, 19, 0.94); backdrop-filter: blur(15px); display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.4s; }
+.hidden-contract { opacity: 0; pointer-events: none; }
+.contract-card { background: #fffdf9; color: #1e293b; padding: 30px 22px; border-radius: 24px; width: 88%; max-width: 360px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.7); border: 4px double #db2777; animation: contractPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+@keyframes contractPop { 0% { transform: scale(0.7); } 100% { transform: scale(1); } }
+.contract-card h2 { color: #ef4444; margin-top: 0; font-size: 1.45rem; font-weight: bold; }
+.contract-intro { font-size: 0.95rem; color: #475569; font-weight: 500; }
+.contract-body { background: #faf5ff; border: 1.5px dashed #f43f5e; padding: 18px; border-radius: 16px; margin: 20px 0; text-align: right; line-height: 1.7; box-shadow: inset 0 2px 6px rgba(0,0,0,0.02); }
+.contract-text { font-size: 1rem; color: #1e293b; }
+.signatures { display: flex; justify-content: space-between; margin-top: 22px; border-top: 1px solid #e2e8f0; padding-top: 12px; font-size: 0.9rem; }
+.signatures span { font-weight: bold; color: #db2777; }
+.close-contract-btn { background: linear-gradient(45deg, #f43f5e, #db2777); border: none; padding: 14px 25px; color: white; border-radius: 50px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 12px; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3); transition: 0.2s; }
+.close-contract-btn:hover { opacity: 0.95; transform: translateY(-1px); }

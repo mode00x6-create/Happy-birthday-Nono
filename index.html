@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا حبيبتي 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- الأغنية الخلفية والشوشرة -->
+    <audio id="bgMusic" src="audio/song.mp3" loop></audio>
+    <audio id="radioStatic" src="https://assets.mixkit.co/active_storage/sfx/2569/2569-84.wav"></audio>
+
+    <button id="muteBtn" class="mute-btn" onclick="toggleMute()">
+        <i id="muteIcon" class="fas fa-volume-up"></i>
+    </button>
+
+    <div class="stars-bg"></div>
+    
+    <!-- حاوية المطر السحري المتنوع -->
+    <div class="magic-rain-container" id="magicRain"></div>
+
+    <!-- شاشة البداية -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-box">
+            <h1>كُلُّ سَنَةٍ وَأَنْتِ مُنَوِّرَة دُنْيَتِي 💖</h1>
+            <p>المكان ده اتعمل بحب مخصوص عشانك لملكتي.. جاهزة تشوفيه؟ ✨</p>
+            <button class="open-btn" onclick="startWebsite()">افْتَحِي الْهَدِيَّة ✨</button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="mainContent" class="container hidden">
+        
+        <!-- العداد الفوقاني -->
+        <div class="counter-section">
+            <h2>إنتي منورة الدنيا بقالك:</h2>
+            <div id="countdown" class="countdown-timer">
+                <div class="time-box"><p>السنين</p><span id="years">00</span></div>
+                <div class="time-box"><p>الشهور</p><span id="months">00</span></div>
+                <div class="time-box"><p>الأسابيع</p><span id="weeks">00</span></div>
+                <div class="time-box"><p>الأيام</p><span id="days">00</span></div>
+                <div class="time-box"><p>الساعات</p><span id="hours">00</span></div>
+                <div class="time-box"><p>الدقائق</p><span id="minutes">00</span></div>
+                <div class="time-box"><p>الثواني</p><span id="seconds">00</span></div>
+            </div>
+        </div>
+
+        <!-- التورتة الواقعية -->
+        <div class="cake-section">
+            <div class="cake-container">
+                <div class="cake-plate"></div>
+                <div class="cake-layer layer-bottom"></div>
+                <div class="cake-layer layer-middle"></div>
+                <div class="cake-layer layer-top"></div>
+                <div class="cake-candle" id="candle">
+                    <div class="candle-flame" id="flame"></div>
+                </div>
+            </div>
+            <button class="blow-btn" onclick="blowCandle()">اطفي الشمعة وتمني أمنية ✨</button>
+        </div>
+
+        <!-- برطمان الرسائل والأظرف -->
+        <div class="jar-section">
+            <h2>برطمان رسائل الحب السحري 🍯❤️</h2>
+            <p class="jar-subtitle">جواه 6 جوابات ليكي.. اضغطي على أي ظرف واقري إيه جواه</p>
+            <div class="big-jar">
+                <div class="big-jar-lid"></div>
+                <div class="big-jar-body">
+                    <div class="envelope" onclick="openMessage(0)"><i class="fas fa-envelope"></i><span class="env-heart">❤️</span><p>1</p></div>
+                    <div class="envelope" onclick="openMessage(1)"><i class="fas fa-envelope"></i><span class="env-heart">💖</span><p>2</p></div>
+                    <div class="envelope" onclick="openMessage(2)"><i class="fas fa-envelope"></i><span class="env-heart">💝</span><p>3</p></div>
+                    <div class="envelope" onclick="openMessage(3)"><i class="fas fa-envelope"></i><span class="env-heart">❤️</span><p>4</p></div>
+                    <div class="envelope" onclick="openMessage(4)"><i class="fas fa-envelope"></i><span class="env-heart">💖</span><p>5</p></div>
+                    <div class="envelope" onclick="openMessage(5)"><i class="fas fa-envelope"></i><span class="env-heart">💝</span><p>6</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎮 سيكشن تحدي الـ XO السحري الجسيد -->
+        <div class="xo-section">
+            <h3>🎮 تحدي ممدوح في الـ XO</h3>
+            <p class="xo-subtitle">ورينا هتعرفي تكسبي الكمبيوتر بتاعي ولا لأ.. اللعب بالدور!</p>
+            <div class="xo-board">
+                <div class="xo-cell" data-index="0" onclick="playerMove(this)"></div>
+                <div class="xo-cell" data-index="1" onclick="playerMove(this)"></div>
+                <div class="xo-cell" data-index="2" onclick="playerMove(this)"></div>
+                <div class="xo-cell" data-index="3" onclick="playerMove(this)"></div>
+                <div class="xo-cell" data-index="4" onclick="playerMove(this)"></div>
+                <div class="xo-cell" data-index="5" onclick="playerMove(this)"></div>
+                <div class="xo-cell" data-index="6" onclick="playerMove(this)"></div>
+                <div class="xo-cell" data-index="7" onclick="playerMove(this)"></div>
+                <div class="xo-cell" data-index="8" onclick="playerMove(this)"></div>
+            </div>
+            <p id="xoStatus" class="xo-status">دليلك: إنتي الـ (X) وممدوح الـ (O) .. ابدأي اللعب!</p>
+            <button class="reset-xo-btn" onclick="resetXO()">إعادة التحدي 🔄</button>
+        </div>
+
+        <!-- 🔐 فازورة رقم 1: قفل الراديو -->
+        <div id="lockSection1" class="lock-box">
+            <h3>فازورة السعادة 🧐✨</h3>
+            <p>تتوقعي إيه أحسن تاريخ في حياتي؟ (باليوم والشهر والسنة)</p>
+            <div class="date-inputs">
+                <input type="number" id="inputDay" placeholder="يوم" min="1" max="31">
+                <input type="number" id="inputMonth" placeholder="شهر" min="1" max="12">
+                <input type="number" id="inputYear" placeholder="سنة">
+            </div>
+            <button class="quiz-btn" onclick="checkDatePassword()">افتحي السيكشن 🔓</button>
+            <p id="lock1Error" class="error-msg"></p>
+        </div>
+
+        <!-- 📻 قسم راديو الذكريات الكلاسيكي (مخفي) -->
+        <div id="audioSection" class="audio-box-section hidden-section">
+            <h2>راديو الذكريات الكلاسيكي 📻✨</h2>
+            <p class="audio-subtitle">حركي بكرة المؤشر عشان تلقطي محطة الرسايل بصوتي..</p>
+            
+            <div class="vintage-radio">
+                <div class="radio-speaker"></div>
+                <div class="radio-dial-area">
+                    <div class="dial-labels">
+                        <span>المحطة 1</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>4</span>
+                        <span>5</span>
+                    </div>
+                    <input type="range" id="radioTuner" min="1" max="5" value="1" step="1" oninput="tuneRadio(this.value)">
+                </div>
+                <div class="radio-display">
+                    <span id="currentStationTxt">المحطة الحالية: مغلق 📴</span>
+                </div>
+            </div>
+
+            <audio id="voicePlayer"></audio>
+            <div id="waveContainer" class="wave-container hidden-wave">
+                <div class="waves">
+                    <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔒 فازورة رقم 2: قفل الصور -->
+        <div id="lockSection2" class="lock-box hidden-section" style="margin-top: 40px;">
+            <h3>سؤال لتفتيح الدماغ 🧠💡</h3>
+            <p>مين أجمل إنسانة في العالم كله؟ 🤔</p>
+            <input type="text" id="inputName" placeholder="اكتبي الإجابة هنا...">
+            <button class="quiz-btn" onclick="checkNamePassword()">افتحي خريطة النجوم 🔓</button>
+            <p id="lock2Error" class="error-msg"></p>
+        </div>
+
+        <!-- قسم خريطة النجوم والذكريات (مخفي) -->
+        <div id="starMapSection" class="star-map-section hidden-section">
+            <h2>خريطة النجوم الخاصة بكِ 🌌✨</h2>
+            <p class="map-subtitle">كل نجمة وراها حكاية وصورة ليكِ كاملة الكادر.. اضغطي وشوفي</p>
+            <div class="sky-map">
+                <svg class="constellation-lines" viewBox="0 0 100 100">
+                    <line x1="15" y1="20" x2="45" y2="20" stroke="rgba(255,255,255,0.15)" stroke-width="0.5" />
+                    <line x1="45" y1="20" x2="80" y2="30" stroke="rgba(255,255,255,0.15)" stroke-width="0.5" />
+                    <line x1="80" y1="30" x2="80" y2="70" stroke="rgba(255,255,255,0.15)" stroke-width="0.5" />
+                    <line x1="80" y1="70" x2="50" y2="75" stroke="rgba(255,255,255,0.15)" stroke-width="0.5" />
+                    <line x1="50" y1="75" x2="20" y2="60" stroke="rgba(255,255,255,0.15)" stroke-width="0.5" />
+                    <line x1="20" y1="60" x2="15" y2="20" stroke="rgba(255,255,255,0.15)" stroke-width="0.5" />
+                </svg>
+                
+                <div class="interactive-star star1" onclick="openStarMemory(1)"><div class="star-glow"></div>✨<span class="star-name">النجمة 1</span></div>
+                <div class="interactive-star star2" onclick="openStarMemory(2)"><div class="star-glow"></div>✨<span class="star-name">النجمة 2</span></div>
+                <div class="interactive-star star3" onclick="openStarMemory(3)"><div class="star-glow"></div>✨<span class="star-name">النجمة 3</span></div>
+                <div class="interactive-star star4" onclick="openStarMemory(4)"><div class="star-glow"></div>✨<span class="star-name">النجمة 4</span></div>
+                <div class="interactive-star star5" onclick="openStarMemory(5)"><div class="star-glow"></div>✨<span class="star-name">النجمة 5</span></div>
+                <div class="interactive-star star6" onclick="openStarMemory(6)"><div class="star-glow"></div>✨<span class="star-name">النجمة 6</span></div>
+            </div>
+
+            <!-- ⏳ سيكشن كبسولة الزمن المودرن -->
+            <div class="time-capsule-section">
+                <h3>🔐 كبسولة الزمن لعيد ميلادكِ الـ 22 (2027)</h3>
+                <p>اكتبي أمنية أو رسالة سحرية لنفسكِ بتاعة السنة الجاية هنا، واقفلي عليها الكبسولة ومش هتتفتح غير يوم 18 يونيو 2027!</p>
+                <div class="capsule-form" id="capsuleForm">
+                    <textarea id="capsuleInput" placeholder="اكتبي رسالتكِ المستقبلية هنا يا قمر... ✨"></textarea>
+                    <button class="capsule-btn" onclick="sealTimeCapsule()">إقفال كبسولة الزمن ⏳</button>
+                </div>
+                <div id="capsuleLockedMsg" class="capsule-locked-box hidden-anim">
+                    <div class="lock-icon-anim">🔒</div>
+                    <p>تم قفل رسالتكِ السحرية بأمان داخل كبسولة الوقت المودرن! الموقع هيفتحهالك تلقائياً في عيد ميلادك الجاي إن شاء الله ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🚫 سيكشن الزرار الممنوع والعقد المتعدل -->
+        <div class="forbidden-section" style="margin-top: 40px; margin-bottom: 60px;">
+            <button class="forbidden-btn" onclick="triggerForbiddenButton()">ممنوع تضغطي هنا نهائيًا! ⚠️</button>
+            
+            <div id="loveContractModal" class="contract-overlay hidden-contract" onclick="closeContract()">
+                <div class="contract-card" onclick="event.stopPropagation()">
+                    <h2>🚨 وثيقة عقوبة الفضول 🚨</h2>
+                    <p class="contract-intro">مش قُلنا ممنوع الضغط؟ طب عقاباً ليكي على الفضول ده، تم إصدار الوثيقة التالية فوريًا:</p>
+                    <div class="contract-body">
+                        <p class="contract-text">"بموجب هذه الضغطة، تم رسمياً وبشكل قطعي <strong>الموافقة على أخذ قلب نور ملكاً لممدوح مدى الحياة</strong>. هذا العرض إجباري وغير قابل للإلغاء أو التنازل تحت أي ظرف من الظروف."</p>
+                        <div class="signatures">
+                            <p>✍️ <span>المُعاقَب:</span> نور</p>
+                            <p>👑 <span>الْمَالِك:</span> ممدوح</p>
+                        </div>
+                    </div>
+                    <button class="close-contract-btn" onclick="closeContract()">موافقة ومجبرة عليها وبحبها ❤️</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 🐱🌹 سيكشن القطة والوردة -->
+    <div id="sidePetSection" class="side-pet-container hidden-section">
+        <div class="pet-bubble">وردة هدية للوردة الكبيرة! 🌹🐾</div>
+        <div class="pet-visuals">
+            <span class="pet-flower">🌹</span>
+            <span class="pet-cat">🐱</span>
+        </div>
+    </div>
+
+    <!-- نافذة البرطمان المنبثقة -->
+    <div id="messagePopup" class="popup-overlay hidden-popup" onclick="closePopup()">
+        <div class="popup-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+            <div class="heart-icon-top">💖</div>
+            <p id="popupMessageText"></p>
+        </div>
+    </div>
+
+    <!-- نافذة خريطة النجوم المنبثقة -->
+    <div id="starModal" class="star-modal hidden-modal" onclick="closeStarModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <span class="close-modal-btn" onclick="closeStarModal()">&times;</span>
+            <div class="star-img-container"><img id="starMemoryImg" src="" alt="Memory Image"></div>
+            <div class="star-text-container"><h3 id="starMemoryTitle"></h3><p id="starMemoryText"></p></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
